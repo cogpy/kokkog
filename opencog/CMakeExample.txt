@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.22)
+
+project(OpenCogExample CXX)
+
+# Add the parent directory to the module path
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../cmake)
+
+# Include the build directory for generated headers
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../build)
+
+# Include source directories
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../core/src)
+
+add_executable(opencog_example example_opencog_integration.cpp)
+
+# Link to Kokkos core
+target_link_libraries(opencog_example ${CMAKE_CURRENT_SOURCE_DIR}/../build/libkokkoscore.a)
+
+# Add OpenMP
+find_package(OpenMP REQUIRED)
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(opencog_example OpenMP::OpenMP_CXX)
+endif()
+
+# Set C++ standard
+target_compile_features(opencog_example PRIVATE cxx_std_20)
