@@ -247,8 +247,9 @@ public:
       : strength(s), confidence(c), count(cnt) {}
   };
 
-private:
   using truth_view_type = Kokkos::View<TruthValue*, memory_space>;
+
+private:
   
 public:
   /// Parallel deduction rule application
